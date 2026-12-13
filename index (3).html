@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>কাজী অফিস</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f6b4f;--g2:#e3f1ea;--bg:#f3f7f5;--tx:#16221d;--mu:#62736b;--bd:#d9e4de;--red:#c0392b;--gold:#f5c542}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:16px}
+button,input,select,textarea{font:inherit}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:#fff;border-radius:18px;padding:26px 22px;width:100%;max-width:380px;box-shadow:0 6px 24px #0f6b4f1f}
+.logo{width:72px;height:72px;margin:0 auto 8px;display:block}
+.box h1{text-align:center;margin:0 0 4px;color:var(--g);font-size:24px}
+.box p.sub{text-align:center;margin:0 0 18px;color:var(--mu);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx)}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+.btn{width:100%;margin-top:16px;padding:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--g2);color:var(--g)}
+.lnk{background:none;border:0;color:var(--g);font-weight:600;margin-top:12px;width:100%;cursor:pointer}
+.err{background:#fdecea;color:var(--red);padding:9px 12px;border-radius:10px;font-size:14px;margin-top:12px;display:none}
+.err.on{display:block}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+header h2{margin:0;font-size:19px}
+header button{background:#ffffff26;border:0;color:#fff;border-radius:10px;padding:7px 11px;font-size:18px;cursor:pointer}
+main{padding:14px 14px 110px;max-width:720px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;padding:8px 2px 7px;color:var(--mu);font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button span{font-size:20px}
+nav button.on{color:var(--g);font-weight:700}
+#fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:30px;box-shadow:0 4px 14px #0f6b4f66;z-index:11;display:none;align-items:center;justify-content:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--bd)}
+.stat b{display:block;font-size:22px;color:var(--g)}
+.stat small{color:var(--mu)}
+.stat.red b{color:var(--red)}
+h3{margin:18px 2px 8px;font-size:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ch{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:4px}
+.ch b{font-size:16.5px}
+.tag{background:var(--g2);color:var(--g);border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tag.red{background:#fdecea;color:var(--red)}
+.ln{font-size:14px;color:#33443c;margin:2px 0}
+.lb{color:var(--mu)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.acts .del{color:var(--red)}
+.empty{text-align:center;color:var(--mu);padding:36px 10px}
+.sum{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+.sum .tot{border-top:1px dashed var(--bd);margin-top:5px;padding-top:7px;font-weight:700}
+.sum small{color:var(--mu);display:block;margin-top:6px}
+#modal{position:fixed;inset:0;background:#0008;z-index:50;display:none;align-items:flex-end;justify-content:center}
+#modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.row2{display:flex;gap:10px}
+.row2 .btn{margin-top:18px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16221d;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:99;display:none;max-width:90%}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  #app,#auth,#modal,#toast,#fab{display:none!important}
+  #print{display:block}
+  .rc{border:2px solid #000;padding:14px 16px;margin:0 0 14px;font-size:15px;page-break-inside:avoid}
+  .rc h4{text-align:center;margin:0;font-size:19px}
+  .rc .c{text-align:center;margin:2px 0}
+  .rc table{width:100%;border-collapse:collapse;margin:10px 0}
+  .rc td{padding:5px 2px;border-bottom:1px dotted #777}
+  .rc td:first-child{width:36%}
+  .rc .sg{display:flex;justify-content:space-between;margin-top:36px}
+  .cut{border-top:2px dashed #555;margin:10px 0 14px}
+}
+</style>
+</head>
+<body>
+
+<div id="auth" style="display:none">
+  <div class="box">
+    <img class="logo" src="icon.svg" alt="">
+    <h1>কাজী অফিস</h1>
+    <p class="sub" id="asub">লগইন করুন</p>
+    <label>ইমেইল</label>
+    <input id="em" type="email" autocomplete="username" inputmode="email">
+    <label>পাসওয়ার্ড</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="aerr"></div>
+    <button class="btn" id="abtn">লগইন</button>
+    <button class="lnk" id="atog">নতুন অ্যাকাউন্ট খুলুন</button>
+    <button class="lnk" id="aforgot" style="margin-top:0;font-weight:400">পাসওয়ার্ড ভুলে গেছেন?</button>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <header><h2 id="ttl">কাজী অফিস</h2><button id="menu" aria-label="মেনু">⚙️</button></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+  <button id="fab" aria-label="নতুন যোগ করুন">+</button>
+</div>
+
+<div id="modal"></div>
+<div id="toast"></div>
+<div id="print"></div>
+
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const thisMonth=()=>today().slice(0,7);
+const fmtDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'';
+const money=n=>'৳ '+Number(n||0).toLocaleString('bn-BD');
+const has=v=>v!==''&&v!=null;
+const L=(l,v)=>has(v)&&v!==''?`<span class="lb">${l}:</span> ${esc(v)}`:'';
+const num=n=>Number(n||0).toLocaleString('bn-BD');
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+// ---------- স্কিমা ----------
+// ফিল্ড: [key, লেবেল, ধরন(text|date|number|area|select), আবশ্যক(1), অপশন]
+const S={
+marriages:{t:'বিবাহ রেজিস্টার',ic:'💍',noKey:'regNo',f:[
+ ['date','বিবাহের তারিখ','date',1],['regNo','রেজিস্টার নং','text'],
+ ['groomName','বরের নাম','text',1],['groomFather','বরের পিতার নাম','text'],['groomAddr','বরের ঠিকানা','text'],
+ ['brideName','কনের নাম','text',1],['brideFather','কনের পিতার নাম','text'],['brideAddr','কনের ঠিকানা','text'],
+ ['dowry','দেনমোহর (টাকা)','number'],['dowryPaid','নগদ পরিশোধিত (টাকা)','number'],
+ ['witness1','সাক্ষী ১','text'],['witness2','সাক্ষী ২','text'],
+ ['clause18','কাবিননামা ১৮ নং কলাম (তালাকের ক্ষমতা অর্পণের শর্ত)','area'],
+ ['fee','ফি (টাকা)','number'],['note','মন্তব্য','area']],
+ title:r=>`${r.groomName||''} ও ${r.brideName||''}`,
+ tag:r=>'নং '+(r.regNo||'-'),
+ lines:r=>[L('তারিখ',fmtDate(r.date)),L('বরের পিতা',r.groomFather),L('বরের ঠিকানা',r.groomAddr),L('কনের পিতা',r.brideFather),L('কনের ঠিকানা',r.brideAddr),
+  has(r.dowry)?L('দেনমোহর',money(r.dowry)+(has(r.dowryPaid)?' (পরিশোধ '+money(r.dowryPaid)+')':'')):'',
+  L('সাক্ষী',[r.witness1,r.witness2].filter(Boolean).join(', ')),L('১৮ নং কলাম',r.clause18),has(r.fee)?L('ফি',money(r.fee)):'',L('মন্তব্য',r.note)],
+ extra:r=>`<button data-a="rcpt" data-id="${r.id}">🧾 রসিদ</button>`},
+
+receipts:{t:'ফি/রসিদ',ic:'🧾',noKey:'no',f:[
+ ['no','রসিদ নং','text',1],['date','তারিখ','date',1],
+ ['payer','পরিশোধকারীর নাম','text'],['groomName','বরের নাম','text'],['brideName','কনের নাম','text'],
+ ['fee','ফি-এর পরিমাণ (টাকা)','number',1],['desc','বিবরণ','text'],['note','মন্তব্য','area']],
+ title:r=>r.payer||`${r.groomName||''} ও ${r.brideName||''}`,
+ tag:r=>'রসিদ '+(r.no||'-'),
+ lines:r=>[L('তারিখ',fmtDate(r.date)),(r.groomName||r.brideName)?L('বর-কনে',`${r.groomName||''} ও ${r.brideName||''}`):'',L('ফি',money(r.fee)),L('বিবরণ',r.desc),L('মন্তব্য',r.note)],
+ extra:r=>`<button data-a="print" data-id="${r.id}">🖨️ প্রিন্ট</button>`},
+
+talaq:{t:'তালাক রেজিস্টার',ic:'📄',noKey:'no',f:[
+ ['date','তারিখ','date',1],['no','রেজিস্টার নং','text'],
+ ['type','ধরন','select',1,['তালাক','খুলা','ফসখ','তালাকে তাফভিজ']],
+ ['husband','স্বামীর নাম','text',1],['wife','স্ত্রীর নাম','text',1],
+ ['husbandFather','স্বামীর পিতার নাম','text'],['wifeFather','স্ত্রীর পিতার নাম','text'],['addr','ঠিকানা','text'],
+ ['noticeDate','নোটিশ প্রদানের তারিখ','date'],['iddatEnd','ইদ্দত শেষের তারিখ','date'],
+ ['dowryPaid','দেনমোহর পরিশোধ (টাকা)','number'],['note','মন্তব্য','area']],
+ title:r=>`${r.husband||''} ও ${r.wife||''}`,
+ tag:r=>r.type||'তালাক',
+ lines:r=>[L('তারিখ',fmtDate(r.date)),L('নং',r.no),L('স্বামীর পিতা',r.husbandFather),L('স্ত্রীর পিতা',r.wifeFather),L('ঠিকানা',r.addr),
+  L('নোটিশ',fmtDate(r.noticeDate)),L('ইদ্দত শেষ',fmtDate(r.iddatEnd)),has(r.dowryPaid)?L('দেনমোহর পরিশোধ',money(r.dowryPaid)):'',L('মন্তব্য',r.note)]},
+
+accounts:{t:'হিসাব-নিকাশ',ic:'📒',f:[
+ ['date','তারিখ','date',1],['type','ধরন','select',1,['আয়','ব্যয়']],
+ ['category','খাত (যেমন: ফি, বেতন, ভাড়া)','text'],['amount','পরিমাণ (টাকা)','number',1],['note','বিবরণ','area']],
+ title:r=>r.category||r.type,
+ tag:r=>r.type,
+ lines:r=>[L('তারিখ',fmtDate(r.date)),L('পরিমাণ',money(r.amount)),L('বিবরণ',r.note)]}
+};
+const SET_F=[['officeName','অফিসের নাম','text'],['kaziName','কাজীর নাম','text'],['licenseNo','লাইসেন্স নং','text'],['address','ঠিকানা','text'],['phone','মোবাইল','text']];
+
+// ---------- Firebase ----------
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('YOUR')){
+  $('#auth').style.display='flex';
+  $('.box').innerHTML='<h1>কনফিগ বাকি</h1><p class="sub" style="line-height:1.6">firebase-config.js ফাইলে আপনার Firebase-এর apiKey, messagingSenderId ও appId বসান, তারপর পেজ রিফ্রেশ করুন।</p>';
+  throw new Error('firebaseConfig not set');
+}
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+
+let uid=null,unsubs=[],view='dash',q='',month=thisMonth(),settings={};
+const data={marriages:[],receipts:[],talaq:[],accounts:[]};
+
+onAuthStateChanged(auth,u=>{
+  unsubs.forEach(f=>f());unsubs=[];
+  if(u){
+    uid=u.uid;
+    for(const k of Object.keys(data)){
+      unsubs.push(onSnapshot(collection(db,'users',uid,k),s=>{data[k]=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>toast('ডেটা লোড হয়নি ('+e.code+')')));
+    }
+    unsubs.push(onSnapshot(doc(db,'users',uid,'settings','main'),s=>{settings=s.data()||{};render()}));
+    $('#auth').style.display='none';$('#app').style.display='block';render();
+  }else{
+    uid=null;Object.keys(data).forEach(k=>data[k]=[]);settings={};
+    $('#app').style.display='none';$('#auth').style.display='flex';
+  }
+});
+
+// ---------- লগইন ----------
+let reg=false;
+const ERR={'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/invalid-email':'ইমেইল সঠিক নয়','auth/email-already-in-use':'এই ইমেইলে আগেই অ্যাকাউন্ট আছে','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন','auth/network-request-failed':'ইন্টারনেট সংযোগ নেই','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন','auth/missing-password':'পাসওয়ার্ড দিন','auth/operation-not-allowed':'Firebase-এ Email/Password চালু করা নেই'};
+function aerr(c){const e=$('#aerr');e.textContent=ERR[c]||('সমস্যা হয়েছে: '+c);e.classList.add('on')}
+$('#atog').onclick=()=>{reg=!reg;$('#asub').textContent=reg?'নতুন অ্যাকাউন্ট':'লগইন করুন';$('#abtn').textContent=reg?'অ্যাকাউন্ট খুলুন':'লগইন';$('#atog').textContent=reg?'আগে থেকে অ্যাকাউন্ট আছে? লগইন':'নতুন অ্যাকাউন্ট খুলুন';$('#aerr').classList.remove('on')};
+$('#abtn').onclick=async()=>{
+  $('#aerr').classList.remove('on');
+  const e=$('#em').value.trim(),p=$('#pw').value;
+  if(!e||!p)return aerr('auth/missing-password');
+  try{reg?await createUserWithEmailAndPassword(auth,e,p):await signInWithEmailAndPassword(auth,e,p)}catch(x){aerr(x.code||x.message)}
+};
+$('#aforgot').onclick=async()=>{
+  const e=$('#em').value.trim();if(!e)return aerr('auth/invalid-email');
+  try{await sendPasswordResetEmail(auth,e);toast('রিসেট লিংক ইমেইলে পাঠানো হয়েছে')}catch(x){aerr(x.code)}
+};
+
+// ---------- হিসাব ----------
+const sortRows=a=>[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||'')||((y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)));
+function calc(m){
+  const sum=(arr,f)=>arr.filter(f).reduce((s,r)=>s+Number(r.amount??r.fee??0),0);
+  const inc=sum(data.accounts,r=>r.type==='আয়'&&(r.date||'').startsWith(m));
+  const exp=sum(data.accounts,r=>r.type==='ব্যয়'&&(r.date||'').startsWith(m));
+  const rcp=data.receipts.filter(r=>(r.date||'').startsWith(m)).reduce((s,r)=>s+Number(r.fee||0),0);
+  return {inc,exp,rcp,net:inc+rcp-exp};
+}
+const sumBox=c=>`<div class="sum"><div><span>অন্যান্য আয়</span><b>${money(c.inc)}</b></div><div><span>রসিদের ফি (স্বয়ংক্রিয়)</span><b>${money(c.rcp)}</b></div><div><span>মোট ব্যয়</span><b style="color:var(--red)">${money(c.exp)}</b></div><div class="tot"><span>উদ্বৃত্ত</span><span>${money(c.net)}</span></div></div>`;
+
+// ---------- রেন্ডার ----------
+function card(k,r){
+  const s=S[k];
+  return `<div class="card"><div class="ch"><b>${esc(s.title(r))}</b><span class="tag ${k==='accounts'&&r.type==='ব্যয়'?'red':''}">${esc(s.tag(r))}</span></div>`+
+  s.lines(r).filter(Boolean).map(l=>`<div class="ln">${l}</div>`).join('')+
+  `<div class="acts">${s.extra?s.extra(r):''}<button data-a="edit" data-k="${k}" data-id="${r.id}">✏️ সম্পাদনা</button><button class="del" data-a="del" data-k="${k}" data-id="${r.id}">🗑️ মুছুন</button></div></div>`;
+}
+function items(){
+  let rows=sortRows(data[view]);
+  if(view==='accounts')rows=rows.filter(r=>(r.date||'').startsWith(month));
+  const t=q.trim().toLowerCase();
+  if(t)rows=rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(t));
+  return rows.length?rows.map(r=>card(view,r)).join(''):'<div class="empty">কোনো তথ্য নেই।<br>নিচের + বোতামে চাপ দিয়ে যোগ করুন।</div>';
+}
+function dash(){
+  const m=thisMonth(),c=calc(m);
+  const mm=data.marriages.filter(r=>(r.date||'').startsWith(m)).length;
+  const tm=data.talaq.filter(r=>(r.date||'').startsWith(m)).length;
+  const rec=sortRows(data.marriages).slice(0,5);
+  return `<div class="grid">
+   <div class="stat"><b>${num(data.marriages.length)}</b><small>মোট বিবাহ</small></div>
+   <div class="stat"><b>${num(mm)}</b><small>এই মাসে বিবাহ</small></div>
+   <div class="stat"><b>${num(data.talaq.length)}</b><small>মোট তালাক/খুলা</small></div>
+   <div class="stat"><b>${num(tm)}</b><small>এই মাসে তালাক</small></div></div>
+   <h3>এই মাসের হিসাব</h3>${sumBox(c)}
+   <h3>সাম্প্রতিক বিবাহ</h3>${rec.length?rec.map(r=>card('marriages',r)).join(''):'<div class="empty">এখনো কোনো বিবাহ যোগ হয়নি।</div>'}`;
+}
+function render(){
+  if(!uid)return;
+  $('#ttl').textContent=view==='dash'?(settings.officeName||'কাজী অফিস'):S[view].t;
+  $('#nav').innerHTML=[['dash','🏠','হোম'],['marriages','💍','বিবাহ'],['receipts','🧾','রসিদ'],['talaq','📄','তালাক'],['accounts','📒','হিসাব']]
+    .map(([v,i,t])=>`<button data-a="nav" data-v="${v}" class="${v===view?'on':''}"><span>${i}</span>${t}</button>`).join('');
+  $('#fab').style.display=view==='dash'?'none':'flex';
+  const m=$('#main');
+  if(view==='dash'){m.innerHTML=dash();return}
+  let top=`<input id="q" placeholder="🔍 খুঁজুন..." value="${esc(q)}" style="margin-bottom:12px">`;
+  if(view==='accounts')top+=`<input id="mon" type="month" value="${month}" style="margin-bottom:12px">`+sumBox(calc(month));
+  m.innerHTML=top+`<div id="items">${items()}</div>`;
+  $('#q').oninput=e=>{q=e.target.value;$('#items').innerHTML=items()};
+  if($('#mon'))$('#mon').onchange=e=>{month=e.target.value||thisMonth();render()};
+}
+
+// ---------- ফর্ম ----------
+function form(title,fields,vals,onSave,extraBtn){
+  const h=fields.map(([k,l,t,req,opt])=>{
+    const v=vals[k]??'';let inp;
+    if(t==='area')inp=`<textarea name="${k}">${esc(v)}</textarea>`;
+    else if(t==='select')inp=`<select name="${k}">${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+    else inp=`<input name="${k}" type="${t==='number'?'number':t==='date'?'date':'text'}" ${t==='number'?'inputmode="decimal" min="0" step="any"':''} value="${esc(v)}">`;
+    return `<label>${l}${req?' *':''}</label>${inp}`;
+  }).join('');
+  const md=$('#modal');
+  md.innerHTML=`<div class="sheet"><h3>${title}</h3><form id="f">${h}<div class="err" id="ferr"></div><div class="row2"><button type="button" class="btn alt" id="fc">বাতিল</button><button class="btn" type="submit">সংরক্ষণ</button></div>${extraBtn||''}</form></div>`;
+  md.classList.add('on');
+  $('#fc').onclick=()=>md.classList.remove('on');
+  md.onclick=e=>{if(e.target===md)md.classList.remove('on')};
+  $('#f').onsubmit=e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target),o={};
+    for(const [k,l,t,req] of fields){
+      let v=(fd.get(k)||'').toString().trim();
+      if(req&&!v){const r=$('#ferr');r.textContent=l+' দিতে হবে';r.classList.add('on');return}
+      o[k]=t==='number'&&v!==''?Number(v):v;
+    }
+    onSave(o);md.classList.remove('on');
+  };
+}
+function openForm(k,rec,pre){
+  const s=S[k],v={...(rec||pre||{})};
+  if(!rec){
+    if(s.noKey&&!v[s.noKey])v[s.noKey]=String(data[k].length+1);
+    if(!v.date)v.date=today();
+    if(k==='accounts'&&!v.type)v.type='আয়';
+  }
+  form((rec?'সম্পাদনা: ':'নতুন: ')+s.t,s.f,v,o=>{
+    const p=rec?setDoc(doc(db,'users',uid,k,rec.id),{...o,updatedAt:serverTimestamp()},{merge:true})
+               :addDoc(collection(db,'users',uid,k),{...o,createdAt:serverTimestamp()});
+    p.catch(e=>toast('সংরক্ষণ হয়নি ('+e.code+')'));
+    toast('সংরক্ষণ হয়েছে');
+  });
+}
+function openSettings(){
+  form('অফিসের তথ্য',SET_F,settings,o=>{setDoc(doc(db,'users',uid,'settings','main'),o,{merge:true}).catch(e=>toast(e.code));toast('সংরক্ষণ হয়েছে')},
+   `<button type="button" class="btn alt" id="bk">⬇️ ব্যাকআপ ডাউনলোড (JSON)</button><button type="button" class="btn alt" id="lo" style="color:var(--red)">লগআউট</button>`);
+  $('#bk').onclick=()=>{
+    const b=new Blob([JSON.stringify({settings,...data},null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kazi-backup-'+today()+'.json';a.click();
+  };
+  $('#lo').onclick=()=>{$('#modal').classList.remove('on');signOut(auth)};
+}
+
+// ---------- প্রিন্ট ----------
+function printReceipt(r){
+  const st=settings;
+  const one=cp=>`<div class="rc"><h4>${esc(st.officeName||'কাজী অফিস')}</h4>
+  <div class="c">${esc(st.address||'')}${st.phone?' | মোবাইল: '+esc(st.phone):''}</div>
+  <div class="c"><b>নিকাহ রেজিস্ট্রার ফি রসিদ</b> (${cp})</div>
+  <table>
+   <tr><td>রসিদ নং</td><td>${esc(r.no||'')}</td></tr>
+   <tr><td>তারিখ</td><td>${fmtDate(r.date)}</td></tr>
+   <tr><td>পরিশোধকারী</td><td>${esc(r.payer||'')}</td></tr>
+   <tr><td>বর</td><td>${esc(r.groomName||'')}</td></tr>
+   <tr><td>কনে</td><td>${esc(r.brideName||'')}</td></tr>
+   <tr><td>বিবরণ</td><td>${esc(r.desc||'বিবাহ নিবন্ধন ফি')}</td></tr>
+   <tr><td><b>ফি-এর পরিমাণ</b></td><td><b>${money(r.fee)}</b></td></tr>
+  </table>
+  <div class="sg"><span>গ্রহণকারীর স্বাক্ষর</span><span>${esc(st.kaziName||'কাজী')}${st.licenseNo?'<br>লাইসেন্স নং: '+esc(st.licenseNo):''}</span></div></div>`;
+  $('#print').innerHTML=one('অফিস কপি')+'<div class="cut"></div>'+one('পক্ষের কপি');
+  window.print();
+}
+
+// ---------- ক্লিক হ্যান্ডলার ----------
+$('#fab').onclick=()=>openForm(view);
+$('#menu').onclick=openSettings;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,k=b.dataset.k,id=b.dataset.id;
+  if(a==='nav'){view=b.dataset.v;q='';render();window.scrollTo(0,0)}
+  else if(a==='edit')openForm(k,data[k].find(r=>r.id===id));
+  else if(a==='del'){if(confirm('এই তথ্যটি মুছে ফেলবেন?'))deleteDoc(doc(db,'users',uid,k,id)).catch(x=>toast(x.code))}
+  else if(a==='rcpt'){
+    const m=data.marriages.find(r=>r.id===id);
+    view='receipts';render();
+    openForm('receipts',null,{payer:m.groomName,groomName:m.groomName,brideName:m.brideName,fee:m.fee??'',desc:'বিবাহ নিবন্ধন ফি'});
+  }
+  else if(a==='print')printReceipt(data.receipts.find(r=>r.id===id));
+});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

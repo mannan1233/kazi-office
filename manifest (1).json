@@ -1,0 +1,14 @@
+{
+  "name": "কাজী অফিস",
+  "short_name": "কাজী অফিস",
+  "description": "বিবাহ, তালাক, রসিদ ও হিসাব-নিকাশ রেজিস্টার",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#0f6b4f",
+  "lang": "bn",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
