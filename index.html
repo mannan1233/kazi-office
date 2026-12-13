@@ -31,7 +31,7 @@ summary{margin-top:12px;color:#0f5c4d;font-weight:700}
 #repOut td{border:1px solid #bbc9c5;padding:6px 8px}
 a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:8px;background:#e1ece9;color:#0f5c4d;font-weight:700;text-decoration:none;flex:1}
 @media print{
-  header,#office,main{display:none!important}
+  header,#office,#hero,main{display:none!important}
   body{background:#fff;color:#000}
   #printArea{display:block;font-size:13px}
   .ph{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;line-height:1.6}
@@ -55,6 +55,32 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   #office{background:linear-gradient(160deg,#0b4a3e,#146b57);color:#e6f2ee;padding:4px 16px 40px;border-radius:0 0 28px 28px}
   #office b{font-size:18px;color:#fff;margin-bottom:2px}
   #office a{display:inline-block;color:#0b4a3e;background:#f3e3b3;padding:3px 10px;margin-top:6px;border-radius:20px;text-decoration:none;font-weight:700}
+  header,#office{display:none}
+  #hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:20px 16px 52px;border-radius:0 0 34px 34px;
+    background:radial-gradient(circle at 50% -10%,rgba(233,196,106,.28),transparent 55%),linear-gradient(160deg,#13795b 0%,#0b4d3c 55%,#06382c 100%);
+    box-shadow:0 12px 28px rgba(6,56,44,.35)}
+  #hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0l8.5 21.5L60 30l-21.5 8.5L30 60l-8.5-21.5L0 30l21.5-8.5z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E");background-size:60px 60px}
+  #hero>*{position:relative}
+  #hero .bism{font-size:34px;color:#e9c46a;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+  #hero .apptitle{display:inline-flex;align-items:center;gap:10px;margin:2px 0 12px;font-size:15px;font-weight:600;color:#f6e7b8;letter-spacing:.5px}
+  #hero .apptitle::before,#hero .apptitle::after{content:"";width:32px;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a)}
+  #hero .apptitle::after{transform:scaleX(-1)}
+  #hero h1{margin:0 0 12px;font-size:23px;line-height:1.4;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  #hero .infobox{display:inline-flex;flex-direction:column;gap:3px;padding:9px 20px;margin-bottom:16px;border-radius:18px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #hero .infobox span{font-size:14px;opacity:.92}
+  #hero .infobox b{font-size:16px;color:#f6e7b8}
+  #hero .calls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #hero .call{display:flex;align-items:center;gap:9px;padding:8px 16px 8px 9px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+  #hero .call:active{transform:scale(.96)}
+  #hero .call small{display:block;font-size:11px;font-weight:500;line-height:1.1;opacity:.75}
+  #hero .call .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+  #hero .call.main{background:linear-gradient(135deg,#f6e7b8,#e9c46a);color:#4a3a05}
+  #hero .call.main .ic{background:#fff8e6}
+  #hero .call.urgent{background:linear-gradient(135deg,#fff,#ffe3e0);color:#8a1c12}
+  #hero .call.urgent .ic{background:#ffd0cb}
+  #hero .call.urgent small{color:#b3261e;opacity:1}
   main{padding:0 14px 28px;margin-top:-24px}
   #msg:not(:empty){background:#fdecea;border-radius:10px;padding:10px;margin-bottom:10px}
   .card{border-radius:18px;padding:16px;box-shadow:0 4px 16px #0b4a3e14}
@@ -86,6 +112,16 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
 </style>
 </head>
 <body>
+<section id="hero">
+  <div class="bism">﷽</div>
+  <div class="apptitle">কাজী অফিস</div>
+  <h1>০৮ নং গোপীনাথপুর ইউনিয়ন<br>কাজী অফিস</h1>
+  <div class="infobox"><span>📍 হরিরামপুর, মানিকগঞ্জ</span><b>কাজী মোঃ রফিকুল ইসলাম</b></div>
+  <div class="calls">
+    <a class="call main" href="tel:01738016967"><span class="ic">📞</span><span><small>মোবাইল</small>০১৭৩৮০১৬৯৬৭</span></a>
+    <a class="call urgent" href="tel:01610766186"><span class="ic">🚨</span><span><small>জরুরি প্রয়োজনে</small>০১৬১০৭৬৬১৮৬</span></a>
+  </div>
+</section>
 <header>কাজী অফিস</header>
 <div id="office"><b>০৮ নং গোপীনাথপুর ইউনিয়ন কাজী অফিস</b>হরিরামপুর, মানিকগঞ্জ<br>কাজী মোঃ রফিকুল ইসলাম<br>মোবাইল: <a href="tel:01738016967">০১৭৩৮০১৬৯৬৭</a> | জরুরি প্রয়োজন: <a href="tel:01610766186">০১৬১০৭৬৬১৮৬</a></div>
 <main>
