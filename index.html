@@ -21,6 +21,8 @@ button.alt{background:#e1ece9;color:#0f5c4d}
 .muted{color:#5d6f6a;font-size:13px}
 .hide{display:none}
 img.photo{display:block;max-width:100%;max-height:260px;margin:6px auto;border-radius:8px}
+img.photo.big{max-height:none;width:100%}
+summary{margin-top:12px;color:#0f5c4d;font-weight:700}
 #msg{color:#a12622;text-align:center;min-height:20px}
 #office{background:#e1ece9;color:#0f3d33;padding:10px 16px;text-align:center;font-size:13px;line-height:1.6}
 #office b{display:block;font-size:15px}
@@ -38,9 +40,10 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   #printArea h2{text-align:center;font-size:16px}
   #printArea table{width:100%;border-collapse:collapse}
   #printArea td{border:1px solid #666;padding:4px 8px;vertical-align:top;white-space:pre-wrap}
-  .pics{display:flex;gap:16px;justify-content:center;margin-top:12px}
+  .pics{margin-top:12px}
   .pics figure{margin:0;text-align:center}
-  .pics img{height:130px}
+  .pics img{max-width:100%;max-height:250mm}
+  .pics figure{break-before:page}
   .sign{display:flex;justify-content:space-between;margin-top:60px}
   .sign span{border-top:1px solid #000;padding:4px 20px}
   .small{font-size:11px;text-align:center;margin-top:16px}
@@ -71,7 +74,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   <div class="row"><button id="newA">+ অ্যাপয়েন্টমেন্ট</button><button id="repBtn">📊 হিসাব</button></div>
   <div id="appts" style="margin-top:12px"></div>
   <div class="card" style="margin-top:12px">
-    <input id="search" placeholder="নাম, মোবাইল, তারিখ বা ভলিউম দিয়ে খুঁজুন">
+    <input id="search" placeholder="নাম, তারিখ বা রেজিস্ট্রেশন নম্বর">
     <div id="summary" class="muted" style="margin-top:8px"></div>
   </div>
   <div id="list"></div>
@@ -114,17 +117,14 @@ const views = ["login","pin","home","form","report"];
 const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("msg").textContent = ""; };
 const say = t => $("msg").textContent = t;
 
-const common = [["volume","ভলিউম নম্বর"],["page","পৃষ্ঠা নম্বর"],["date","তারিখ","date"]];
-const money = [["fee","মোট ফি","number"],["paid","জমা","number"],["note","মন্তব্য","area"]];
+const money = [["fee","মোট ফি","number"],["paid","জমা","number"]];
 const TYPES = {
-  marriage: {title:"বিবাহ", fields:[...common,
-    ["groom","বরের নাম"],["groomDob","বরের জন্ম তারিখ","date"],["groomFather","বরের পিতার নাম"],["groomNid","বরের NID"],["groomPhone","বরের মোবাইল","tel"],["groomAddress","বরের ঠিকানা","area"],
-    ["bride","কনের নাম"],["brideDob","কনের জন্ম তারিখ","date"],["brideFather","কনের পিতার নাম"],["brideNid","কনের NID"],["bridePhone","কনের মোবাইল","tel"],["brideAddress","কনের ঠিকানা","area"],
-    ["mahr","দেনমোহর (টাকা)","number"],["witness","সাক্ষীদের নাম","area"],...money]},
-  divorce: {title:"তালাক", fields:[...common,
-    ["husband","স্বামীর নাম"],["husbandNid","স্বামীর NID"],["husbandPhone","স্বামীর মোবাইল","tel"],
-    ["wife","স্ত্রীর নাম"],["wifeNid","স্ত্রীর NID"],["wifePhone","স্ত্রীর মোবাইল","tel"],
-    ["kind","তালাকের ধরন"],["marriageRef","বিবাহের ভলিউম ও পৃষ্ঠা"],["noticeDate","নোটিশের তারিখ","date"],...money]},
+  marriage: {title:"বিবাহ", fields:[["regNo","রেজিস্ট্রেশন নম্বর"],["date","বিয়ের তারিখ","date"],
+    ["groom","বরের নাম"],["groomAge","বরের বয়স","num"],["bride","কনের নাম"],["brideAge","কনের বয়স","num"],
+    ["mahr","দেনমোহর (টাকা)","num"],...money]},
+  divorce: {title:"তালাক", fields:[["regNo","রেজিস্ট্রেশন নম্বর"],["date","তালাকের তারিখ","date"],
+    ["husband","বরের নাম"],["husbandAge","বরের বয়স","num"],["wife","কনের নাম"],["wifeAge","কনের বয়স","num"],
+    ["mahr","দেনমোহর (টাকা)","num"],...money]},
   appointment: {title:"অ্যাপয়েন্টমেন্ট", fields:[["date","তারিখ","date"],["time","সময়","time"],["name","যোগাযোগকারীর নাম"],["phone","মোবাইল","tel"],["place","কোথায়","area"],["status","অবস্থা","select"],["note","মন্তব্য","area"]]}
 };
 
@@ -181,16 +181,12 @@ $("loginBtn").onclick = async () => {
 onAuthStateChanged(auth, u => { if(u) askPin(); else { lockData(); show("login"); } });
 
 // ---- বয়স সতর্কতা (বাল্যবিবাহ নিরোধ আইন, ২০১৭: বর ২১, কনে ১৮) ----
-function age(dob, on){
-  const [y,m,d] = dob.split("-").map(Number), [Y,M,D] = on.split("-").map(Number);
-  return Y - y - (M < m || (M === m && D < d) ? 1 : 0);
-}
 function checkAge(){
-  const f = $("form").elements, on = f.namedItem("date")?.value, out = [];
-  if(type === "marriage" && on)
-    for(const [k,name,min] of [["groomDob","বরের",21],["brideDob","কনের",18]]){
-      const dob = f.namedItem(k)?.value;
-      if(dob && age(dob,on) < min) out.push(`⚠️ ${name} বয়স ${bn(age(dob,on))} বছর, ন্যূনতম ${bn(min)} লাগবে।`);
+  const f = $("form").elements, out = [];
+  if(type === "marriage")
+    for(const [k,name,min] of [["groomAge","বরের",21],["brideAge","কনের",18]]){
+      const v = enDigits(f.namedItem(k)?.value || "");
+      if(v && Number(v) < min) out.push(`⚠️ ${name} বয়স ${bn(v)} বছর, ন্যূনতম ${bn(min)} লাগবে।`);
     }
   const text = out.length ? out.join(" ") + " বাল্যবিবাহ আইনত নিষিদ্ধ, সংরক্ষণ হবে না।" : "";
   $("warn").textContent = text;
@@ -294,7 +290,7 @@ $("printFee").onclick = () => {
     ["রসিদের তারিখ", bnDate(today)],
     ["বিষয়", TYPES[r.type].title + " রেজিস্ট্রেশন"],
     ["নাম", names],
-    ["ভলিউম / পৃষ্ঠা", `${r.volume||"-"} / ${r.page||"-"}`],
+    ["রেজিস্ট্রেশন নম্বর", r.regNo || "-"],
     ["মোট ফি", bn(Number(r.fee)||0) + " টাকা"],
     ["জমা", bn(Number(r.paid)||0) + " টাকা"],
     ["বাকি", bn(due(r)) + " টাকা"]
@@ -303,8 +299,8 @@ $("printFee").onclick = () => {
 
 // ---- ছবি ----
 const PHOTOS = {
-  marriage: [["p1","বরের ছবি"],["p2","কনের ছবি"],["p3","NID বা কাগজপত্রের ছবি"]],
-  divorce: [["p1","স্বামীর ছবি"],["p2","স্ত্রীর ছবি"],["p3","NID বা কাগজপত্রের ছবি"]],
+  marriage: [["p1","কাবিননামা: এপিঠ"],["p2","কাবিননামা: ওপিঠ"]],
+  divorce: [["p1","তালাকনামা: এপিঠ"],["p2","তালাকনামা: ওপিঠ"]],
   appointment: []
 };
 
@@ -315,7 +311,7 @@ async function shrink(file){
     const img = new Image();
     img.src = url;
     await img.decode();
-    let size = 1200, quality = 0.75, out;
+    let size = 1800, quality = 0.8, out;
     do{
       const k = Math.min(1, size / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
@@ -323,7 +319,7 @@ async function shrink(file){
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       out = c.toDataURL("image/jpeg", quality);
       size = Math.round(size * 0.85); quality = Math.max(0.5, quality - 0.05);
-    } while(out.length > 250000);
+    } while(out.length > 450000);
     return out;
   } finally { URL.revokeObjectURL(url); }
 }
@@ -335,6 +331,7 @@ function photoFields(t, id){
   $("photos").replaceChildren(...PHOTOS[t].map(([k,name]) => {
     const box = el("div",""), img = el("img","","photo hide"), input = document.createElement("input"), del = el("button","ছবি সরান","alt hide");
     input.type = "file"; input.accept = "image/*"; del.type = "button";
+    img.onclick = () => img.classList.toggle("big");
     const put = src => {
       if(src) img.src = src; else img.removeAttribute("src");
       img.classList.toggle("hide", !src); del.classList.toggle("hide", !src);
@@ -387,7 +384,7 @@ function render(){
     const c = el("div","","card");
     const names = r.type === "marriage" ? `${r.groom} ও ${r.bride}` : `${r.husband} ও ${r.wife}`;
     c.append(el("b", `${TYPES[r.type].title}: ${names}`),
-      el("div", `তারিখ: ${r.date} | ভলিউম: ${r.volume||"-"} | পৃষ্ঠা: ${r.page||"-"}`, "muted"),
+      el("div", `তারিখ: ${bnDate(r.date)} | রেজি. নং: ${r.regNo||"-"}`, "muted"),
       el("div", `বাকি: ${due(r)} টাকা`, "muted"));
     c.onclick = () => openForm(r.type, r);
     return c;
@@ -402,13 +399,20 @@ function openForm(t, r){
   $("fields").replaceChildren(...TYPES[t].fields.flatMap(([k,name,kind]) => {
     const i = document.createElement(kind === "area" ? "textarea" : kind === "select" ? "select" : "input");
     if(kind === "select") i.append(...["বাকি আছে","সম্পন্ন","বাতিল"].map(x => new Option(x)));
+    else if(kind === "num") i.inputMode = "numeric";
     else if(kind && kind !== "area") i.type = kind;
     if(kind === "number") i.min = 0;
     i.name = k; i.value = r?.[k] ?? (kind === "select" ? "বাকি আছে" : "");
-    i.required = ["date","groom","bride","husband","wife","name"].includes(k);
+    i.required = ["date","groom","bride","husband","wife","name","groomAge","brideAge"].includes(k);
     const l = el("label", name); l.append(i);
     return [l];
   }));
+  const feeInputs = ["fee","paid"].map(k => $("form").elements.namedItem(k)).filter(Boolean);
+  if(feeInputs.length){
+    const d = document.createElement("details");
+    d.append(el("summary","ফি ও জমা (ইচ্ছা হলে)"), ...feeInputs.map(i => i.parentElement));
+    $("fields").append(d);
+  }
   photoFields(t, editing);
   $("printRec").classList.toggle("hide", !r || t === "appointment");
   $("printFee").classList.toggle("hide", !r || t === "appointment");
