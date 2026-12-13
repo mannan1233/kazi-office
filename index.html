@@ -265,6 +265,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   <div id="dup" style="color:#a4461d;font-weight:700"></div>
   <div id="calls"></div>
   <button type="button" id="printRec" class="alt">🖨️ রেকর্ড প্রিন্ট / PDF</button>
+  <button type="button" id="printPics" class="alt">🖨️ কাবিননামার ছবি প্রিন্ট (নকল)</button>
   <button type="button" id="printFee" class="alt">🧾 ফি রসিদ প্রিন্ট / PDF</button>
   <button type="button" id="cancel" class="alt">বাতিল</button>
   <button type="button" id="delBtn" class="danger">🗑️ এই এন্ট্রি মুছে ফেলুন</button>
@@ -525,6 +526,14 @@ $("printRec").onclick = () => {
   printPage(TYPES[r.type].title + " রেকর্ড", [table(rows), pics], ["প্রস্তুতকারী","কাজীর স্বাক্ষর ও সিল"],
     "অফিস রেকর্ডের অনুলিপি। এটি সরকারি নিকাহনামা বা সনদ নয়।");
 };
+$("printPics").onclick = () => {
+  const imgs = [...$("photos").querySelectorAll("img")].filter(i => i.getAttribute("src"));
+  if(!imgs.length) return say("ছবি পাওয়া যায়নি। ছবি আসা পর্যন্ত একটু অপেক্ষা করুন, বা আগে ছবি যোগ করে সংরক্ষণ করুন।");
+  const pics = el("div","","pics");
+  imgs.forEach(img => { const f = document.createElement("figure"), c = img.cloneNode(); c.className = ""; f.append(c); pics.append(f); });
+  $("printArea").replaceChildren(pics);
+  window.print();
+};
 $("printFee").onclick = () => {
   const r = current();
   if(!r) return say("রেকর্ড পাওয়া যায়নি। তালিকা থেকে আবার খুলুন।");
@@ -704,6 +713,7 @@ function openForm(t, r){
   photoFields(t, editing);
   $("printRec").classList.toggle("hide", !r || t === "appointment");
   $("printFee").classList.toggle("hide", !r || t === "appointment");
+  $("printPics").classList.toggle("hide", !r || t === "appointment");
   callButtons(t, r);
   checkAge();
   checkDup();
