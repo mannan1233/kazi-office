@@ -86,6 +86,15 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
     background:linear-gradient(135deg,#13795b,#0b4d3c);color:#fff;box-shadow:0 4px 14px rgba(6,56,44,.3)}
   #topbar.hide{display:none}
   #topbar #homeBtn{width:auto;margin:0;padding:8px 16px;border-radius:50px;background:linear-gradient(135deg,#f6e7b8,#e9c46a);color:#4a3a05;font-size:15px}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .quick button{width:auto;margin:0;padding:6px 14px;border-radius:50px;font-size:14px;background:#e5efeb;color:#0b4a3e}
+  .cout{margin:14px 0 4px;padding:14px;text-align:center;border-radius:18px;color:#fff;background:linear-gradient(135deg,#13795b,#0b4d3c)}
+  .cout small{display:block;opacity:.8;font-size:13px}
+  .cout b{display:block;font-size:34px;color:#f6e7b8;margin:2px 0}
+  .cout span{font-size:12px;opacity:.85}
+  .feehint{margin-top:6px;padding:8px 12px;border-radius:12px;background:#fff6dc;color:#6b5200;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .feehint.hide{display:none}
+  .feehint button{width:auto;margin:0;padding:6px 14px;border-radius:50px;font-size:13px;background:#e9c46a;color:#4a3a05}
   #topbar span{font-weight:700;font-size:16px}
   #msg:not(:empty){background:#fdecea;border-radius:10px;padding:10px;margin-bottom:10px}
   .card{border-radius:18px;padding:16px;box-shadow:0 4px 16px #0b4a3e14}
@@ -150,6 +159,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   <div class="tiles">
     <button id="newM"><i>💍</i>নতুন বিবাহ</button><button id="newD"><i>📄</i>নতুন তালাক</button>
     <button id="newA"><i>📅</i>অ্যাপয়েন্টমেন্ট</button><button id="repBtn"><i>📊</i>হিসাব</button>
+    <button id="calcBtn" style="grid-column:1/-1"><i>🧮</i>কাবিনের ফী ক্যালকুলেটর</button>
   </div>
   <div id="appts" style="margin-top:12px"></div>
   <div class="card" style="margin-top:12px">
@@ -163,6 +173,18 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   <div id="list"></div>
   <div class="foot"><button id="backup" class="alt">⬇️ ব্যাকআপ</button><button id="lock" class="alt">🔒 লক</button><button id="logout" class="alt">লগআউট</button><button id="excel" class="alt">📗 Excel</button><button id="restore" class="alt">⬆️ ব্যাকআপ থেকে ফেরান</button></div>
   <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
+</section>
+
+<section id="calc" class="card hide">
+  <h3 style="margin:0 0 6px;text-align:center;color:#0b4a3e">🧮 কাবিনের ফী ক্যালকুলেটর</h3>
+  <label>কাবিনের পরিমাণ (টাকা)</label>
+  <input id="cAmt" type="text" inputmode="numeric" placeholder="যেমন: ৫০০০০০" autocomplete="off">
+  <div id="cQuick" class="quick"></div>
+  <div id="cOut" class="cout"><small>ফী</small><b>০</b><span></span></div>
+  <label>হার: প্রতি ১ লাখ টাকায় ফী (টাকা)</label>
+  <input id="cRate" type="text" inputmode="numeric">
+  <button id="cClear" class="alt">মুছে ফেলুন</button>
+  <button id="cHome" class="alt">ফিরে যান</button>
 </section>
 
 <section id="report" class="card hide">
@@ -197,11 +219,11 @@ import {firebaseConfig} from "./config.js";
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
-const views = ["login","pin","home","form","report"];
+const views = ["login","pin","home","form","report","calc"];
 const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("msg").textContent = "";
-  const inner = v === "form" || v === "report";
+  const inner = v === "form" || v === "report" || v === "calc";
   $("topbar").classList.toggle("hide", !inner);
-  $("topTitle").textContent = v === "report" ? "হিসাব" : (v === "form" ? ($("formTitle").textContent || "") : "");
+  $("topTitle").textContent = v === "report" ? "হিসাব" : v === "calc" ? "ফী ক্যালকুলেটর" : (v === "form" ? ($("formTitle").textContent || "") : "");
   if (inner) scrollTo(0, 0); };
 const say = t => $("msg").textContent = t;
 
@@ -522,6 +544,30 @@ function lockData(){
   $("appts").replaceChildren(); $("repOut").replaceChildren(); $("calls").replaceChildren();
   $("summary").replaceChildren(); $("search").value = ""; $("fType").value = ""; $("fYear").value = "";
 }
+// ---- কাবিনের ফী ক্যালকুলেটর ----
+const BN = "০১২৩৪৫৬৭৮৯", toEn = t => String(t ?? "").replace(/[০-৯]/g, d => BN.indexOf(d)).replace(/[^0-9]/g, "");
+const toBn = n => String(n).replace(/\d/g, d => BN[d]);
+const fmtBn = n => toBn(Number(n).toLocaleString("en-IN"));
+const getRate = () => { try { return Number(localStorage.getItem("feeRate")) || 1400; } catch { return 1400; } };
+const calcFee = (amt, rate = getRate()) => Math.round(Number(amt) * rate / 100000);
+function runCalc(){
+  const amt = Number(toEn($("cAmt").value)), rate = Number(toEn($("cRate").value)) || getRate();
+  $("cOut").querySelector("b").textContent = "৳ " + fmtBn(calcFee(amt, rate));
+  $("cOut").querySelector("span").textContent = amt ? fmtBn(amt) + " টাকার কাবিনে, প্রতি লাখে " + fmtBn(rate) + " টাকা হারে" : "কাবিনের পরিমাণ লিখুন";
+}
+function openCalc(){
+  $("cRate").value = toBn(getRate());
+  $("cQuick").replaceChildren(...[100000,200000,300000,500000,1000000].map(v => {
+    const b = el("button", fmtBn(v), "alt"); b.type = "button";
+    b.onclick = () => { $("cAmt").value = toBn(v); runCalc(); }; return b; }));
+  show("calc"); runCalc();
+}
+$("calcBtn").onclick = openCalc;
+$("cAmt").oninput = runCalc;
+$("cRate").oninput = () => { try { const r = Number(toEn($("cRate").value)); if (r) localStorage.setItem("feeRate", r); } catch {} runCalc(); };
+$("cClear").onclick = () => { $("cAmt").value = ""; runCalc(); $("cAmt").focus(); };
+$("cHome").onclick = () => openHome();
+
 function openHome(){
   show("home");
   if(!stop) stop = onSnapshot(collection(db,"records"), s => {
@@ -579,6 +625,15 @@ function openForm(t, r){
     const d = document.createElement("details");
     d.append(el("summary","ফি ও জমা (ইচ্ছা হলে)"), ...feeInputs.map(i => i.parentElement));
     $("fields").append(d);
+    const mahr = $("form").elements.namedItem("mahr"), fee = $("form").elements.namedItem("fee");
+    if(t === "marriage" && mahr && fee){
+      const hint = el("div","","feehint"), txt = el("span",""), btn = el("button","ফী বসান"); btn.type = "button";
+      hint.append(txt, btn); d.insertBefore(hint, d.children[1]);
+      const upd = () => { const a = Number(toEn(mahr.value)), f = calcFee(a);
+        hint.classList.toggle("hide", !a); txt.textContent = "🧮 " + fmtBn(a) + " টাকায় ফী: " + fmtBn(f) + " টাকা";
+        btn.onclick = () => { fee.value = f; fee.dispatchEvent(new Event("input", {bubbles:true})); d.open = true; }; };
+      mahr.addEventListener("input", upd); upd();
+    }
   }
   photoFields(t, editing);
   $("printRec").classList.toggle("hide", !r || t === "appointment");
