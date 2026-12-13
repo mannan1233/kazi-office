@@ -82,6 +82,11 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   #hero .call.urgent .ic{background:#ffd0cb}
   #hero .call.urgent small{color:#b3261e;opacity:1}
   main{padding:0 14px 28px;margin-top:-24px}
+  #topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -14px 12px;padding:10px 14px;
+    background:linear-gradient(135deg,#13795b,#0b4d3c);color:#fff;box-shadow:0 4px 14px rgba(6,56,44,.3)}
+  #topbar.hide{display:none}
+  #topbar #homeBtn{width:auto;margin:0;padding:8px 16px;border-radius:50px;background:linear-gradient(135deg,#f6e7b8,#e9c46a);color:#4a3a05;font-size:15px}
+  #topbar span{font-weight:700;font-size:16px}
   #msg:not(:empty){background:#fdecea;border-radius:10px;padding:10px;margin-bottom:10px}
   .card{border-radius:18px;padding:16px;box-shadow:0 4px 16px #0b4a3e14}
   input,textarea,select{border-radius:12px;border-color:#d6ddd9;background:#fbfcfb}
@@ -125,6 +130,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
 <header>কাজী অফিস</header>
 <div id="office"><b>০৮ নং গোপীনাথপুর ইউনিয়ন কাজী অফিস</b>হরিরামপুর, মানিকগঞ্জ<br>কাজী মোঃ রফিকুল ইসলাম<br>মোবাইল: <a href="tel:01738016967">০১৭৩৮০১৬৯৬৭</a> | জরুরি প্রয়োজন: <a href="tel:01610766186">০১৬১০৭৬৬১৮৬</a></div>
 <main>
+<div id="topbar" class="hide"><button type="button" id="homeBtn">🏠 হোম</button><span id="topTitle"></span></div>
 <button id="install" class="hide">📲 অ্যাপ ইনস্টল করুন</button>
 <div id="msg"></div>
 
@@ -192,7 +198,11 @@ import {firebaseConfig} from "./config.js";
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const views = ["login","pin","home","form","report"];
-const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("msg").textContent = ""; };
+const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("msg").textContent = "";
+  const inner = v === "form" || v === "report";
+  $("topbar").classList.toggle("hide", !inner);
+  $("topTitle").textContent = v === "report" ? "হিসাব" : (v === "form" ? ($("formTitle").textContent || "") : "");
+  if (inner) scrollTo(0, 0); };
 const say = t => $("msg").textContent = t;
 
 const money = [["fee","মোট ফি","number"],["paid","জমা","number"]];
@@ -345,6 +355,7 @@ const showReport = () => $("repOut").replaceChildren(...reportParts());
 $("repBtn").onclick = () => { $("month").value = todayStr().slice(0,7); show("report"); showReport(); };
 $("month").oninput = showReport;
 $("repBack").onclick = openHome;
+$("homeBtn").onclick = openHome;
 $("printRep").onclick = () => printPage("হিসাব বিবরণী", reportParts(), ["প্রস্তুতকারী","কাজীর স্বাক্ষর ও সিল"],
   "রেকর্ডের তারিখ অনুযায়ী হিসাব।");
 
