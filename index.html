@@ -49,39 +49,38 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   .small{font-size:11px;text-align:center;margin-top:16px}
 }
 @media screen{
-  body{background:#f4f1ea;font-size:16px;-webkit-tap-highlight-color:transparent}
+  body{background:linear-gradient(180deg,#e2eee5 0,#f4f1e4 460px,#f4f1ea 100%) no-repeat #f4f1ea;font-size:16px;-webkit-tap-highlight-color:transparent}
   header{background:#0b4a3e;text-align:center;padding:14px 16px 4px;font-size:15px;letter-spacing:.5px;color:#e8c872}
   header::before{content:"﷽";display:block;font-size:26px;font-weight:400;margin-bottom:2px}
   #office{background:linear-gradient(160deg,#0b4a3e,#146b57);color:#e6f2ee;padding:4px 16px 40px;border-radius:0 0 28px 28px}
   #office b{font-size:18px;color:#fff;margin-bottom:2px}
   #office a{display:inline-block;color:#0b4a3e;background:#f3e3b3;padding:3px 10px;margin-top:6px;border-radius:20px;text-decoration:none;font-weight:700}
   header,#office{display:none}
-  #hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:20px 16px 52px;border-radius:0 0 34px 34px;
-    background:radial-gradient(circle at 50% -10%,rgba(233,196,106,.28),transparent 55%),linear-gradient(160deg,#13795b 0%,#0b4d3c 55%,#06382c 100%);
+  #hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:44px 16px 30px;border-radius:0 0 34px 34px;
+    background:radial-gradient(circle at 50% 0%,rgba(233,196,106,.25),transparent 55%),linear-gradient(170deg,#13795b 0%,#0b4d3c 55%,#06382c 100%);
     box-shadow:0 12px 28px rgba(6,56,44,.35)}
   #hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0l8.5 21.5L60 30l-21.5 8.5L30 60l-8.5-21.5L0 30l21.5-8.5z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E");background-size:60px 60px}
   #hero>*{position:relative}
+  #hero .arch{position:absolute;left:0;top:0;width:100%;height:78px;pointer-events:none}
+  #hero .lamp{position:absolute;top:0;width:38px;height:80px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+  #hero .lamp.l{left:14px}
+  #hero .lamp.r{right:14px}
+  #hero .mosque{position:absolute;top:120px;width:120px;height:75px;color:#e9c46a;opacity:.2;pointer-events:none}
+  #hero .mosque.l{left:-16px}
+  #hero .mosque.r{right:-16px;transform:scaleX(-1)}
   #hero .bism{font-size:34px;color:#e9c46a;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.3)}
-  #hero .apptitle{display:inline-flex;align-items:center;gap:10px;margin:2px 0 12px;font-size:15px;font-weight:600;color:#f6e7b8;letter-spacing:.5px}
-  #hero .apptitle::before,#hero .apptitle::after{content:"";width:32px;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a)}
+  #hero .apptitle{display:inline-flex;align-items:center;gap:10px;margin:2px 0 10px;font-size:17px;font-weight:700;color:#f6e7b8;letter-spacing:.5px}
+  #hero .apptitle::before,#hero .apptitle::after{content:"";width:40px;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a)}
   #hero .apptitle::after{transform:scaleX(-1)}
-  #hero h1{margin:0 0 12px;font-size:23px;line-height:1.4;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.25)}
-  #hero .infobox{display:inline-flex;flex-direction:column;gap:3px;padding:9px 20px;margin-bottom:16px;border-radius:18px;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  #hero .infobox span{font-size:14px;opacity:.92}
-  #hero .infobox b{font-size:16px;color:#f6e7b8}
-  #hero .calls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  #hero .call{display:flex;align-items:center;gap:9px;padding:8px 16px 8px 9px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.22)}
-  #hero .call:active{transform:scale(.96)}
-  #hero .call small{display:block;font-size:11px;font-weight:500;line-height:1.1;opacity:.75}
-  #hero .call .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
-  #hero .call.main{background:linear-gradient(135deg,#f6e7b8,#e9c46a);color:#4a3a05}
-  #hero .call.main .ic{background:#fff8e6}
-  #hero .call.urgent{background:linear-gradient(135deg,#fff,#ffe3e0);color:#8a1c12}
-  #hero .call.urgent .ic{background:#ffd0cb}
-  #hero .call.urgent small{color:#b3261e;opacity:1}
-  main{padding:0 14px 28px;margin-top:-24px}
+  #hero h1{margin:0 0 16px;font-size:25px;line-height:1.4;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  #hero .infobox{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 18px 8px 12px;border-radius:44px;border:1.5px solid #e9c46a;
+    background:rgba(5,50,39,.72);box-shadow:inset 0 0 0 3px rgba(233,196,106,.12)}
+  #hero .infobox .who{width:40px;height:40px;flex:none}
+  #hero .infobox .sep{width:1.5px;align-self:stretch;background:#e9c46a;opacity:.8}
+  #hero .infobox span{display:block;font-size:15px;color:#fff;opacity:.95}
+  #hero .infobox b{display:block;font-size:19px;color:#f6e7b8;margin-top:1px}
+  main{padding:0 14px 28px;margin-top:16px}
   #topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -14px 12px;padding:10px 14px;
     background:linear-gradient(135deg,#13795b,#0b4d3c);color:#fff;box-shadow:0 4px 14px rgba(6,56,44,.3)}
   #topbar.hide{display:none}
@@ -104,9 +103,40 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   button{border-radius:12px;background:#0f5c4d}
   button:active{transform:scale(.98)}
   button.alt,a.btn{background:#e5efeb}
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .call{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 8px;border-radius:22px;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap;
+    border:1.5px solid transparent;box-shadow:0 6px 14px rgba(11,74,62,.18)}
+  .call:active{transform:scale(.97)}
+  .call small{display:block;font-size:12px;font-weight:600;line-height:1.25}
+  .call .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none}
+  .call.main{background:linear-gradient(135deg,#f9eebf,#e9c46a);color:#3f3204;border-color:#d4ab45}
+  .call.main .ic{background:#0b4a3e}
+  .call.urgent{background:linear-gradient(135deg,#fff,#ffdcd8);color:#8a1c12;border-color:#e57d73}
+  .call.urgent .ic{background:#fff0ee}
+  .call.urgent small{color:#b3261e}
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .tiles button{margin:0;padding:16px 8px;background:#fff;color:#14211e;border-radius:18px;box-shadow:0 4px 16px #0b4a3e1c}
-  .tiles i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}
+  .tiles button.tile{margin:0;padding:12px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#0b4a3e;
+    background:linear-gradient(180deg,#fff,#fbf7e6);border:1.5px solid #e6d79a;border-radius:26px;box-shadow:0 6px 18px #0b4a3e1c}
+  .tile .big{width:76px;height:62px}
+  .tile .pill{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:5px 5px 5px 14px;border-radius:30px;
+    background:linear-gradient(135deg,#126b52,#0b4a3e);color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+  .chev{width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:#f6e7b8;color:#0b4a3e;flex:none}
+  .rows{display:grid;gap:10px;margin-top:14px}
+  .rows button.rowbtn{margin:0;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px 11px 12px;color:#14211e;
+    background:linear-gradient(180deg,#fffdf6,#f0ecd6);border:1px solid #e3dcb8;border-radius:22px;box-shadow:0 4px 14px #0b4a3e14}
+  .rowbtn .ri{width:50px;height:42px;flex:none}
+  .rowbtn .sep{width:1.5px;align-self:stretch;background:#0b4a3e;opacity:.55}
+  .rowbtn .tx{flex:1;min-width:0}
+  .rowbtn b{display:block;font-size:18px;color:#10231e;line-height:1.3}
+  .rowbtn small{display:block;font-size:13.5px;font-weight:400;color:#33443f;line-height:1.35}
+  .rowbtn .chev{background:#0b4a3e;color:#fff;width:32px;height:32px;padding:6px}
+  .more{margin-top:14px}
+  .band{margin:24px -14px -28px;padding:16px 16px 24px;text-align:center;color:#f6e7b8;background:linear-gradient(170deg,#0b4d3c,#06382c);
+    border-radius:34px 34px 0 0;box-shadow:0 -6px 18px rgba(6,56,44,.25)}
+  .band svg{display:block;margin:0 auto 6px;width:150px;height:94px;color:#e9c46a}
+  .band span{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+  .band span::before,.band span::after{content:"";width:44px;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a)}
+  .band span::after{transform:scaleX(-1)}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
   .stats div{background:#f1f6f4;border-radius:12px;padding:8px 4px;font-size:12px;color:#5d6f6a}
   .stats b{display:block;font-size:19px;color:#0b4a3e}
@@ -126,15 +156,29 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-person" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M15 13a9 9 0 0118 0z" fill="#fff"/><path d="M6 47c0-11 8-18 18-18s18 7 18 18z" fill="#fff"/><path d="M24 29l-4 8 4 6 4-6z" fill="#0b4a3e"/></symbol>
+<symbol id="i-lamp" viewBox="0 0 40 84"><path d="M20 0v12" stroke="#e9c46a" stroke-width="2"/><rect x="17" y="9" width="6" height="7" rx="2" fill="#e9c46a"/><path d="M9 25q11-14 22 0z" fill="#e9c46a"/><path d="M10 25h20l5 30q-15 9-30 0z" fill="#e9c46a"/><path d="M14 28h12l3 24q-9 5-18 0z" fill="#fff3c4"/><path d="M12 57h16l-4 10h-8z" fill="#e9c46a"/><circle cx="20" cy="73" r="4" fill="#e9c46a"/></symbol>
+<symbol id="i-mosque" viewBox="0 0 160 100"><g fill="currentColor"><path d="M0 100V72h16V62h10v10h6v28z"/><path d="M34 100V66Q34 38 70 26Q106 38 106 66V100z"/><rect x="69" y="8" width="2" height="18"/><circle cx="70" cy="8" r="3"/><rect x="112" y="34" width="10" height="66"/><path d="M110 34L117 12L124 34z"/><path d="M128 100V80Q128 68 142 64Q156 68 156 80V100z"/><rect x="141" y="52" width="2" height="12"/></g></symbol>
+<symbol id="i-ring" viewBox="0 0 72 60"><g fill="none"><circle cx="26" cy="36" r="17" stroke="#b8861f" stroke-width="7"/><circle cx="26" cy="36" r="17" stroke="#f3d77a" stroke-width="3"/><circle cx="46" cy="36" r="17" stroke="#b8861f" stroke-width="7"/><circle cx="46" cy="36" r="17" stroke="#f3d77a" stroke-width="3"/></g><path d="M10 18c-1-9 5-14 13-14 1 9-5 15-13 14z" fill="#2e8b57"/></symbol>
+<symbol id="i-doc" viewBox="0 0 72 60"><path d="M12 5h28l10 10v40H12z" fill="#fff" stroke="#0b4a3e" stroke-width="3" stroke-linejoin="round"/><path d="M40 5v10h10" fill="none" stroke="#0b4a3e" stroke-width="3" stroke-linejoin="round"/><path d="M19 20h16M19 27h22" stroke="#0b4a3e" stroke-width="2.5" stroke-linecap="round"/><path d="M36 55L25 44a6 6 0 019-8l2 2 2-2a6 6 0 019 8z" fill="#d33a2c"/><path d="M36 38l-3 6 4 3-3 6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M58 6l6 6-17 17-8 2 2-8z" fill="#0b4a3e"/></symbol>
+<symbol id="i-cal" viewBox="0 0 72 60"><rect x="8" y="12" width="46" height="42" rx="6" fill="#fff" stroke="#0b4a3e" stroke-width="3"/><path d="M8 18a6 6 0 016-6h34a6 6 0 016 6v7H8z" fill="#0b4a3e"/><path d="M19 6v11M43 6v11" stroke="#0b4a3e" stroke-width="3.5" stroke-linecap="round"/><g fill="#2e8b57"><rect x="14" y="31" width="8" height="6" rx="1"/><rect x="27" y="31" width="8" height="6" rx="1"/><rect x="40" y="31" width="8" height="6" rx="1"/><rect x="14" y="41" width="8" height="6" rx="1"/><rect x="27" y="41" width="8" height="6" rx="1"/></g><circle cx="52" cy="44" r="12" fill="#fff" stroke="#0b4a3e" stroke-width="3"/><path d="M52 37v7l4 3" fill="none" stroke="#0b4a3e" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-chart" viewBox="0 0 72 60"><rect x="10" y="34" width="10" height="20" rx="2" fill="#2e8b57"/><rect x="26" y="26" width="10" height="28" rx="2" fill="#2e8b57"/><rect x="42" y="14" width="10" height="40" rx="2" fill="#2e8b57"/><path d="M8 30L26 18 36 24 58 7" fill="none" stroke="#e0a82e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 6h11v11" fill="none" stroke="#e0a82e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calc" viewBox="0 0 72 60"><rect x="16" y="3" width="40" height="54" rx="6" fill="#0b4a3e"/><rect x="22" y="9" width="28" height="12" rx="2" fill="#cfe6dc"/><g fill="#fff"><rect x="22" y="27" width="8" height="6" rx="1"/><rect x="32" y="27" width="8" height="6" rx="1"/><rect x="42" y="27" width="8" height="6" rx="1"/><rect x="22" y="36" width="8" height="6" rx="1"/><rect x="32" y="36" width="8" height="6" rx="1"/><rect x="42" y="36" width="8" height="6" rx="1"/><rect x="22" y="45" width="8" height="6" rx="1"/><rect x="32" y="45" width="8" height="6" rx="1"/></g><rect x="42" y="45" width="8" height="6" rx="1" fill="#e9c46a"/></symbol>
+<symbol id="i-reg" viewBox="0 0 72 60"><path d="M12 4h26l10 10v38H12z" fill="#fff" stroke="#0b4a3e" stroke-width="3" stroke-linejoin="round"/><path d="M38 4v10h10" fill="none" stroke="#0b4a3e" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h20M19 30h12" stroke="#0b4a3e" stroke-width="2.5" stroke-linecap="round"/><circle cx="42" cy="40" r="9" fill="#fff" stroke="#2e8b57" stroke-width="3.5"/><path d="M49 47l9 9" stroke="#2e8b57" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
 <section id="hero">
+  <svg class="arch" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C70 74 110 50 150 28C175 14 190 6 200 2C210 6 225 14 250 28C290 50 330 74 400 74" fill="none" stroke="#e9c46a" stroke-width="2.4"/><path d="M0 82C74 82 118 58 158 36C180 24 192 16 200 12C208 16 220 24 242 36C282 58 326 82 400 82" fill="none" stroke="#e9c46a" stroke-width="1.2" opacity=".5"/></svg>
+  <svg class="mosque l" aria-hidden="true"><use href="#i-mosque"/></svg>
+  <svg class="mosque r" aria-hidden="true"><use href="#i-mosque"/></svg>
+  <svg class="lamp l" aria-hidden="true"><use href="#i-lamp"/></svg>
+  <svg class="lamp r" aria-hidden="true"><use href="#i-lamp"/></svg>
   <div class="bism">﷽</div>
   <div class="apptitle">কাজী অফিস</div>
   <h1>০৮ নং গোপীনাথপুর ইউনিয়ন<br>কাজী অফিস</h1>
-  <div class="infobox"><span>📍 হরিরামপুর, মানিকগঞ্জ</span><b>কাজী মোঃ রফিকুল ইসলাম</b></div>
-  <div class="calls">
-    <a class="call main" href="tel:01738016967"><span class="ic">📞</span><span><small>মোবাইল</small>০১৭৩৮০১৬৯৬৭</span></a>
-    <a class="call urgent" href="tel:01610766186"><span class="ic">🚨</span><span><small>জরুরি প্রয়োজনে</small>০১৬১০৭৬৬১৮৬</span></a>
-  </div>
+  <div class="infobox"><svg class="who" aria-hidden="true"><use href="#i-person"/></svg><i class="sep"></i><div><span>হরিরামপুর, মানিকগঞ্জ</span><b>কাজী মোঃ রফিকুল ইসলাম</b></div></div>
 </section>
 <header>কাজী অফিস</header>
 <div id="office"><b>০৮ নং গোপীনাথপুর ইউনিয়ন কাজী অফিস</b>হরিরামপুর, মানিকগঞ্জ<br>কাজী মোঃ রফিকুল ইসলাম<br>মোবাইল: <a href="tel:01738016967">০১৭৩৮০১৬৯৬৭</a> | জরুরি প্রয়োজন: <a href="tel:01610766186">০১৬১০৭৬৬১৮৬</a></div>
@@ -156,13 +200,31 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
 </section>
 
 <section id="home" class="hide">
-  <div class="tiles">
-    <button id="newM"><i>💍</i>নতুন বিবাহ</button><button id="newD"><i>📄</i>নতুন তালাক</button>
-    <button id="newA"><i>📅</i>অ্যাপয়েন্টমেন্ট</button><button id="repBtn"><i>📊</i>হিসাব</button>
-    <button id="calcBtn" style="grid-column:1/-1"><i>🧮</i>কাবিনের ফী ক্যালকুলেটর</button>
+  <div class="calls">
+    <a class="call main" href="tel:01738016967"><span class="ic"><svg width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>মোবাইল</small>০১৭৩৮০১৬৯৬৭</span></a>
+    <a class="call urgent" href="tel:01610766186"><span class="ic">🚨</span><span><small>জরুরি প্রয়োজনে</small>০১৬১০৭৬৬১৮৬</span></a>
   </div>
-  <div id="appts" style="margin-top:12px"></div>
-  <div class="card" style="margin-top:12px">
+  <div class="tiles">
+    <button id="newM" class="tile"><svg class="big" aria-hidden="true"><use href="#i-ring"/></svg><span class="pill">নতুন বিবাহ<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+    <button id="newD" class="tile"><svg class="big" aria-hidden="true"><use href="#i-doc"/></svg><span class="pill">নতুন তালাক<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+    <button id="newA" class="tile"><svg class="big" aria-hidden="true"><use href="#i-cal"/></svg><span class="pill">অ্যাপয়েন্টমেন্ট<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+    <button id="repBtn" class="tile"><svg class="big" aria-hidden="true"><use href="#i-chart"/></svg><span class="pill">হিসাব<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+  </div>
+  <div class="rows">
+    <button id="calcBtn" class="rowbtn"><svg class="ri" aria-hidden="true"><use href="#i-calc"/></svg><i class="sep"></i><span class="tx"><b>কাবিনের ফি ক্যালকুলেটর</b><small>কাবিনের পরিমাণ লিখলেই ফি হিসাব হবে।</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button id="apptBtn" class="rowbtn"><svg class="ri" aria-hidden="true"><use href="#i-cal"/></svg><i class="sep"></i><span class="tx"><b>সামনের অ্যাপয়েন্টমেন্ট</b><small>আজ ও আগামীকালের বিবাহের তালিকা।</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button id="regBtn" class="rowbtn"><svg class="ri" aria-hidden="true"><use href="#i-reg"/></svg><i class="sep"></i><span class="tx"><b>বিবাহ রেজিস্টার</b><small>পুরোনো বিবাহের তথ্য খুঁজে বের করা।</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button id="repBtn2" class="rowbtn"><svg class="ri" aria-hidden="true"><use href="#i-chart"/></svg><i class="sep"></i><span class="tx"><b>আয়-ব্যয়ের রিপোর্ট</b><small>দৈনিক, মাসিক ও বার্ষিক হিসাব।</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+  <details class="more"><summary>⚙️ ব্যাকআপ ও অন্যান্য</summary>
+    <div class="foot"><button id="backup" class="alt">⬇️ ব্যাকআপ</button><button id="lock" class="alt">🔒 লক</button><button id="logout" class="alt">লগআউট</button><button id="excel" class="alt">📗 Excel</button><button id="restore" class="alt">⬆️ ব্যাকআপ থেকে ফেরান</button></div>
+  </details>
+  <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
+  <div class="band"><svg aria-hidden="true"><use href="#i-mosque"/></svg><span>সেবাই আমাদের লক্ষ্য</span></div>
+</section>
+
+<section id="register" class="hide">
+  <div class="card">
     <input id="search" placeholder="🔍 নাম, তারিখ বা রেজি. নম্বর">
     <div class="filters">
       <select id="fType"><option value="">বিবাহ ও তালাক</option><option value="marriage">শুধু বিবাহ</option><option value="divorce">শুধু তালাক</option></select>
@@ -171,9 +233,9 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
     <div id="summary" class="stats"></div>
   </div>
   <div id="list"></div>
-  <div class="foot"><button id="backup" class="alt">⬇️ ব্যাকআপ</button><button id="lock" class="alt">🔒 লক</button><button id="logout" class="alt">লগআউট</button><button id="excel" class="alt">📗 Excel</button><button id="restore" class="alt">⬆️ ব্যাকআপ থেকে ফেরান</button></div>
-  <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
 </section>
+
+<section id="apptv" class="hide"><div id="appts"></div></section>
 
 <section id="calc" class="card hide">
   <h3 style="margin:0 0 6px;text-align:center;color:#0b4a3e">🧮 কাবিনের ফী ক্যালকুলেটর</h3>
@@ -219,11 +281,12 @@ import {firebaseConfig} from "./config.js";
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
-const views = ["login","pin","home","form","report","calc"];
+const views = ["login","pin","home","form","report","calc","register","apptv"];
 const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("msg").textContent = "";
-  const inner = v === "form" || v === "report" || v === "calc";
+  const inner = ["form","report","calc","register","apptv"].includes(v);
+  $("hero").classList.toggle("hide", inner);
   $("topbar").classList.toggle("hide", !inner);
-  $("topTitle").textContent = v === "report" ? "হিসাব" : v === "calc" ? "ফী ক্যালকুলেটর" : (v === "form" ? ($("formTitle").textContent || "") : "");
+  $("topTitle").textContent = v === "report" ? "হিসাব" : v === "calc" ? "ফী ক্যালকুলেটর" : v === "register" ? "বিবাহ রেজিস্টার" : v === "apptv" ? "সামনের অ্যাপয়েন্টমেন্ট" : (v === "form" ? ($("formTitle").textContent || "") : "");
   if (inner) scrollTo(0, 0); };
 const say = t => $("msg").textContent = t;
 
@@ -346,7 +409,7 @@ const todayStr = () => new Date().toLocaleDateString("en-CA");
 function renderAppts(){
   const open = records.filter(r => r.type === "appointment" && r.status !== "সম্পন্ন" && r.status !== "বাতিল")
     .sort((a,b) => (a.date + (a.time||"")).localeCompare(b.date + (b.time||"")));
-  $("appts").replaceChildren(...(open.length ? [el("b","📅 সামনের অ্যাপয়েন্টমেন্ট")] : []), ...open.map(r => {
+  $("appts").replaceChildren(...(open.length ? [] : [el("div","কোনো অ্যাপয়েন্টমেন্ট নেই।","card muted")]), ...open.map(r => {
     const c = el("div","","card");
     const tag = r.date === todayStr() ? " (আজ)" : r.date < todayStr() ? " (তারিখ পার হয়েছে)" : "";
     c.append(el("b", r.name), el("div", `${bnDate(r.date)} ${r.time ? "| " + bn(r.time) : ""}${tag}`, "muted"), el("div", r.place || "", "muted"));
@@ -355,6 +418,8 @@ function renderAppts(){
   }));
 }
 $("newA").onclick = () => openForm("appointment");
+$("apptBtn").onclick = () => show("apptv");
+$("regBtn").onclick = () => { show("register"); render(); };
 
 // ---- মাসিক ও বার্ষিক হিসাব ----
 function summaryRows(prefix){
@@ -370,11 +435,12 @@ function summaryRows(prefix){
 }
 function reportParts(){
   const m = $("month").value || todayStr().slice(0,7), [y,mo] = m.split("-");
-  return [el("h3", `মাসিক হিসাব: ${bn(mo)}/${bn(y)}`), table(summaryRows(m)),
+  return [el("h3", `আজকের হিসাব: ${bnDate(todayStr())}`), table(summaryRows(todayStr())),
+          el("h3", `মাসিক হিসাব: ${bn(mo)}/${bn(y)}`), table(summaryRows(m)),
           el("h3", `বার্ষিক হিসাব: ${bn(y)}`), table(summaryRows(y))];
 }
 const showReport = () => $("repOut").replaceChildren(...reportParts());
-$("repBtn").onclick = () => { $("month").value = todayStr().slice(0,7); show("report"); showReport(); };
+$("repBtn").onclick = $("repBtn2").onclick = () => { $("month").value = todayStr().slice(0,7); show("report"); showReport(); };
 $("month").oninput = showReport;
 $("repBack").onclick = openHome;
 $("homeBtn").onclick = openHome;
