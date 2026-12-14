@@ -420,7 +420,8 @@ $("form").addEventListener("input", checkAge);
 const regKey = v => String(v||"").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\s/g,"").toLowerCase();
 function checkDup(){
   const key = regKey($("form").elements.namedItem("regNo")?.value);
-  const other = key && records.find(r => r.id !== editing && r.type === type && regKey(r.regNo) === key);
+  const yr = ($("form").elements.namedItem("date")?.value || todayStr()).slice(0,4);
+  const other = key && records.find(r => r.id !== editing && r.type === type && (r.date||"").slice(0,4) === yr && regKey(r.regNo) === key);
   const text = other ? `⚠️ এই রেজিস্ট্রেশন নম্বর আগে দেওয়া হয়েছে: ${type === "marriage" ? `${other.groom} ও ${other.bride}` : `${other.husband} ও ${other.wife}`} (${bnDate(other.date)})` : "";
   $("dup").textContent = text;
   return text;
@@ -746,10 +747,10 @@ $("search").oninput = render;
 $("fType").onchange = render;
 $("fYear").onchange = render;
 
-// পরবর্তী রেজিস্ট্রেশন নম্বর: একই ধরনের (বিবাহ/তালাক) সবচেয়ে বড় সংখ্যা + ১
-function nextReg(t){
+// পরবর্তী রেজিস্ট্রেশন নম্বর: একই ধরন (বিবাহ/তালাক) ও একই বছরের সবচেয়ে বড় সংখ্যা + ১
+function nextReg(t, y){
   let max = 0;
-  for(const r of records) if(r.type === t){ const k = regKey(r.regNo); if(/^\d+$/.test(k)) max = Math.max(max, Number(k)); }
+  for(const r of records) if(r.type === t && (r.date||"").slice(0,4) === y){ const k = regKey(r.regNo); if(/^\d+$/.test(k)) max = Math.max(max, Number(k)); }
   return bn(String(max + 1).padStart(2, "0"));
 }
 function openForm(t, r){
@@ -766,7 +767,13 @@ function openForm(t, r){
     const l = el("label", name); l.append(i);
     return [l];
   }));
-  if(!r && (t === "marriage" || t === "divorce")){ const rn = $("form").elements.namedItem("regNo"); if(rn) rn.value = nextReg(t); }
+  if(!r && (t === "marriage" || t === "divorce")){
+    const rn = $("form").elements.namedItem("regNo"), dt = $("form").elements.namedItem("date");
+    const yr = () => (dt.value || todayStr()).slice(0,4);
+    let auto = nextReg(t, yr());
+    rn.value = auto;
+    dt.addEventListener("change", () => { if(rn.value === auto || !rn.value){ auto = nextReg(t, yr()); rn.value = auto; checkDup(); } });
+  }
   const feeInputs = ["fee","paid"].map(k => $("form").elements.namedItem(k)).filter(Boolean);
   if(feeInputs.length){
     const d = document.createElement("details");
