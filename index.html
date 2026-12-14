@@ -746,6 +746,12 @@ $("search").oninput = render;
 $("fType").onchange = render;
 $("fYear").onchange = render;
 
+// পরবর্তী রেজিস্ট্রেশন নম্বর: একই ধরনের (বিবাহ/তালাক) সবচেয়ে বড় সংখ্যা + ১
+function nextReg(t){
+  let max = 0;
+  for(const r of records) if(r.type === t){ const k = regKey(r.regNo); if(/^\d+$/.test(k)) max = Math.max(max, Number(k)); }
+  return bn(String(max + 1).padStart(2, "0"));
+}
 function openForm(t, r){
   type = t; editing = r ? r.id : null;
   $("formTitle").textContent = TYPES[t].title + (r ? " সংশোধন" : " এন্ট্রি");
@@ -760,6 +766,7 @@ function openForm(t, r){
     const l = el("label", name); l.append(i);
     return [l];
   }));
+  if(!r && (t === "marriage" || t === "divorce")){ const rn = $("form").elements.namedItem("regNo"); if(rn) rn.value = nextReg(t); }
   const feeInputs = ["fee","paid"].map(k => $("form").elements.namedItem(k)).filter(Boolean);
   if(feeInputs.length){
     const d = document.createElement("details");
