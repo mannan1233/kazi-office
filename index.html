@@ -269,6 +269,10 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
   <button type="button" id="printFee" class="alt">🧾 ফি রসিদ প্রিন্ট / PDF</button>
   <button type="button" id="cancel" class="alt">বাতিল</button>
   <button type="button" id="delBtn" class="danger">🗑️ এই এন্ট্রি মুছে ফেলুন</button>
+  <div id="delBox" class="hide">
+    <label>মুছতে আপনার পিন দিন</label><input id="delPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+    <button type="button" id="delOk" class="danger">✅ নিশ্চিত করে মুছুন</button>
+  </div>
 </form>
 </main>
 <div id="printArea"></div>
@@ -382,7 +386,24 @@ $("form").addEventListener("input", checkDup);
 // ---- মুছে ফেলা ----
 $("delBtn").onclick = () => {
   if(!navigator.onLine) return say("ইন্টারনেট নেই। সংযোগ দিয়ে আবার চাপুন।");
-  if(!editing || !confirm("এই এন্ট্রি ও এর ছবি স্থায়ীভাবে মুছে যাবে। মুছবেন?")) return;
+  if(!editing) return;
+  $("delPin").value = "";
+  $("delBox").classList.toggle("hide");
+  if(!$("delBox").classList.contains("hide")) $("delPin").focus();
+};
+$("delOk").onclick = async () => {
+  if(!navigator.onLine) return say("ইন্টারনেট নেই। সংযোগ দিয়ে আবার চাপুন।");
+  if(!editing) return;
+  const saved = localStorage.getItem(pinKey()), h = await hash($("delPin").value);
+  $("delPin").value = "";
+  if(!saved || saved !== h){
+    const n = Number(localStorage.getItem("delTries") || 0) + 1;
+    localStorage.setItem("delTries", n);
+    if(n >= 5){ localStorage.removeItem("delTries"); return logout(); }
+    return say("ভুল পিন। মোছা হয়নি।");
+  }
+  localStorage.removeItem("delTries");
+  if(!confirm("এই এন্ট্রি ও এর ছবি স্থায়ীভাবে মুছে যাবে। মুছবেন?")) return;
   const batch = writeBatch(db);
   batch.delete(doc(db,"records",editing));
   batch.delete(doc(db,"photos",editing));
@@ -718,6 +739,7 @@ function openForm(t, r){
   checkAge();
   checkDup();
   $("delBtn").classList.toggle("hide", !r);
+  $("delBox").classList.add("hide"); $("delPin").value = "";
   show("form");
   scrollTo(0,0);
 }
