@@ -292,7 +292,15 @@ const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); 
   $("hero").classList.toggle("hide", inner);
   $("topbar").classList.toggle("hide", !inner);
   $("topTitle").textContent = v === "report" ? "হিসাব" : v === "calc" ? "ফী ক্যালকুলেটর" : v === "register" ? "বিবাহ রেজিস্টার" : v === "apptv" ? "সামনের অ্যাপয়েন্টমেন্ট" : (v === "form" ? ($("formTitle").textContent || "") : "");
+  if (inner && !curInner) history.pushState({inner:1}, "");
+  else if (!inner && curInner && history.state && history.state.inner){ skipPop = true; history.back(); }
+  curInner = inner;
   if (inner) scrollTo(0, 0); };
+let curInner = false, skipPop = false;
+addEventListener("popstate", () => {
+  if (skipPop){ skipPop = false; return; }
+  if (curInner && auth.currentUser) openHome();
+});
 const say = t => $("msg").textContent = t;
 
 const money = [["fee","মোট ফি","number"],["paid","জমা","number"]];
