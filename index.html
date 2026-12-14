@@ -329,7 +329,7 @@ const say = t => $("msg").textContent = t;
 
 const money = [["fee","মোট ফি","number"],["paid","জমা","number"]];
 const TYPES = {
-  marriage: {title:"বিবাহ", fields:[["regNo","রেজিস্ট্রেশন নম্বর"],["date","বিয়ের তারিখ","date"],
+  marriage: {title:"বিবাহ", fields:[["regNo","রেজিস্ট্রেশন নম্বর"],["balam","বালাম নম্বর"],["date","বিয়ের তারিখ","date"],
     ["groom","বরের নাম"],["groomAge","বরের বয়স","num"],["bride","কনের নাম"],["brideAge","কনের বয়স","num"],
     ["mahr","দেনমোহর (টাকা)","num"],...money]},
   divorce: {title:"তালাক", fields:[["regNo","রেজিস্ট্রেশন নম্বর"],["date","তালাকের তারিখ","date"],
@@ -592,7 +592,7 @@ $("printRep").onclick = () => printPage("হিসাব বিবরণী", re
 
 // ---- Excel (CSV) ----
 $("excel").onclick = () => {
-  const cols = [["ধরন"],["regNo","রেজি. নম্বর"],["date","তারিখ"],["g","বরের নাম"],["ga","বরের বয়স"],["b","কনের নাম"],["ba","কনের বয়স"],["mahr","দেনমোহর"],["fee","মোট ফি"],["paid","জমা"],["due","বাকি"]];
+  const cols = [["ধরন"],["regNo","রেজি. নম্বর"],["balam","বালাম নম্বর"],["date","তারিখ"],["g","বরের নাম"],["ga","বরের বয়স"],["b","কনের নাম"],["ba","কনের বয়স"],["mahr","দেনমোহর"],["fee","মোট ফি"],["paid","জমা"],["due","বাকি"]];
   const rows = records.filter(r => r.type !== "appointment").map(r => {
     const x = {...r, g: r.groom ?? r.husband, ga: r.groomAge ?? r.husbandAge, b: r.bride ?? r.wife, ba: r.brideAge ?? r.wifeAge, due: due(r)};
     return cols.map(([k,name]) => name ? x[k] ?? "" : TYPES[r.type].title);
@@ -686,6 +686,7 @@ $("printFee").onclick = () => {
     ["বিষয়", TYPES[r.type].title + " রেজিস্ট্রেশন"],
     ["নাম", names],
     ["রেজিস্ট্রেশন নম্বর", r.regNo || "-"],
+    ...(r.balam ? [["বালাম নম্বর", r.balam]] : []),
     ["মোট ফি", bn(Number(r.fee)||0) + " টাকা"],
     ["জমা", bn(Number(r.paid)||0) + " টাকা"],
     ["বাকি", bn(due(r)) + " টাকা"]
@@ -811,7 +812,7 @@ function render(){
     const c = el("div","","card " + r.type);
     const names = r.type === "marriage" ? `${r.groom} ও ${r.bride}` : `${r.husband} ও ${r.wife}`;
     c.append(el("b", `${r.type === "marriage" ? "💍" : "📄"} ${names}`),
-      el("div", `${TYPES[r.type].title} • ${bnDate(r.date)} • রেজি. নং: ${r.regNo||"-"}`, "muted"),
+      el("div", `${TYPES[r.type].title} • ${bnDate(r.date)} • রেজি. নং: ${r.regNo||"-"}${r.balam ? " • বালাম নং: " + r.balam : ""}`, "muted"),
       el("span", due(r) > 0 ? `বাকি ${bn(due(r))} টাকা` : "বাকি নেই", due(r) > 0 ? "chip due" : "chip"));
     c.onclick = () => openForm(r.type, r);
     return c;
