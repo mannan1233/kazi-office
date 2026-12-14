@@ -196,6 +196,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
 <section id="pin" class="card hide">
   <label id="pinLabel"></label><input id="pinInput" type="password" inputmode="numeric" maxlength="6">
   <button id="pinBtn">ঠিক আছে</button>
+  <button id="bioBtn" type="button" class="alt hide">👆 ফিঙ্গারপ্রিন্ট দিয়ে খুলুন</button>
   <button id="forgot" class="alt">পিন ভুলে গেছি (আবার লগইন)</button>
 </section>
 
@@ -217,7 +218,7 @@ a.btn{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:
     <button id="repBtn2" class="rowbtn"><svg class="ri" aria-hidden="true"><use href="#i-chart"/></svg><i class="sep"></i><span class="tx"><b>আয়-ব্যয়ের রিপোর্ট</b><small>দৈনিক, মাসিক ও বার্ষিক হিসাব।</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
   </div>
   <details class="more"><summary>⚙️ ব্যাকআপ ও অন্যান্য</summary>
-    <div class="foot"><button id="backup" class="alt">⬇️ ব্যাকআপ</button><button id="lock" class="alt">🔒 লক</button><button id="logout" class="alt">লগআউট</button><button id="excel" class="alt">📗 Excel</button><button id="restore" class="alt">⬆️ ব্যাকআপ থেকে ফেরান</button></div>
+    <div class="foot"><button id="backup" class="alt">⬇️ ব্যাকআপ</button><button id="lock" class="alt">🔒 লক</button><button id="bioSet" class="alt">👆 ফিঙ্গারপ্রিন্ট চালু</button><button id="logout" class="alt">লগআউট</button><button id="excel" class="alt">📗 Excel</button><button id="restore" class="alt">⬆️ ব্যাকআপ থেকে ফেরান</button></div>
   </details>
   <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
   <div class="band"><svg aria-hidden="true"><use href="#i-mosque"/></svg><span>সেবাই আমাদের লক্ষ্য</span></div>
@@ -323,11 +324,43 @@ async function hash(p){
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(auth.currentUser.uid + ":" + p));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
 }
+// ---- ফিঙ্গারপ্রিন্ট (ফোনের নিজস্ব লক; শুধু এই ফোনে) ----
+const bioKey = () => "bio_" + auth.currentUser.uid;
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const rnd = () => crypto.getRandomValues(new Uint8Array(32));
+async function bioOk(){ try{ return !!window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); }catch{ return false; } }
+async function bioEnable(){
+  if(!await bioOk()) return say("এই ফোনে ফিঙ্গারপ্রিন্ট লক চালু নেই বা ব্রাউজার সমর্থন করে না।");
+  try{
+    const c = await navigator.credentials.create({publicKey:{challenge:rnd(), rp:{name:"কাজী অফিস"},
+      user:{id:new TextEncoder().encode(auth.currentUser.uid).slice(0,64), name:auth.currentUser.email || "kazi", displayName:"কাজী"},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform", userVerification:"required", residentKey:"discouraged"}, timeout:60000}});
+    localStorage.setItem(bioKey(), b64(c.rawId));
+    say("✅ ফিঙ্গারপ্রিন্ট চালু হয়েছে।");
+  }catch(e){ say("ফিঙ্গারপ্রিন্ট চালু করা যায়নি।"); }
+}
+async function bioUnlock(){
+  const id = localStorage.getItem(bioKey());
+  if(!id) return;
+  try{
+    await navigator.credentials.get({publicKey:{challenge:rnd(), allowCredentials:[{type:"public-key", id:unb64(id)}], userVerification:"required", timeout:60000}});
+    localStorage.removeItem("tries");
+    openHome();
+  }catch(e){ say("ফিঙ্গারপ্রিন্ট মেলেনি। পিন দিন।"); }
+}
+$("bioBtn").onclick = bioUnlock;
+$("bioSet").onclick = bioEnable;
+
 function askPin(){
   lockData();
   $("pinInput").value = "";
   $("pinLabel").textContent = localStorage.getItem(pinKey()) ? "পিন দিন" : "নতুন পিন ঠিক করুন (৪-৬ সংখ্যা)";
   show("pin");
+  const has = !!localStorage.getItem(bioKey());
+  $("bioBtn").classList.toggle("hide", !has);
+  if(has && !document.hidden) bioUnlock();
 }
 $("pinBtn").onclick = async () => {
   const p = $("pinInput").value;
@@ -342,9 +375,12 @@ $("pinBtn").onclick = async () => {
   }
   localStorage.removeItem("tries");
   openHome();
+  if(!localStorage.getItem(bioKey()) && !localStorage.getItem("bioNo") && await bioOk()){
+    if(confirm("এরপর থেকে ফিঙ্গারপ্রিন্ট দিয়ে খুলতে চান?")) bioEnable(); else localStorage.setItem("bioNo","1");
+  }
 };
 async function logout(){
-  if(auth.currentUser) localStorage.removeItem(pinKey());
+  if(auth.currentUser){ localStorage.removeItem(pinKey()); localStorage.removeItem(bioKey()); }
   localStorage.removeItem("tries");
   lockData();
   await signOut(auth);
